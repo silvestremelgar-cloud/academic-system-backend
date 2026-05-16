@@ -1,22 +1,19 @@
-import pkg from 'pg';
-import { env } from './env.js';
+import pg from 'pg';
+import dotenv from 'dotenv';
 
-const { Pool } = pkg;
+dotenv.config();
+
+const { Pool } = pg;
 
 const pool = new Pool({
-  host: env.dbHost,
-  port: env.dbPort,
-  user: env.dbUser,
-  password: env.dbPassword,
-  database: env.dbName
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
+  }
 });
 
 pool.connect()
-  .then(() => {
-    console.log('✅ PostgreSQL conectado');
-  })
-  .catch((error) => {
-    console.error('❌ Error PostgreSQL:', error);
-  });
+  .then(() => console.log('✅ PostgreSQL conectado'))
+  .catch(err => console.error('❌ Error PostgreSQL:', err));
 
 export default pool;
