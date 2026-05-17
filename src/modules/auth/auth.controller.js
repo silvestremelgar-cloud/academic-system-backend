@@ -22,3 +22,15 @@ export async function login(req, res) {
 
   }
 }
+
+export async function logout(
+  req,
+  res
+) {
+
+  res.json({
+    success: true,
+    message: 'Logout exitoso'
+  });
+
+}
